@@ -56,6 +56,8 @@ Made by Kourosh Fathabadi-->
         <button onclick="newWord()">ثبت</button>
         <input dir="auto" placeholder="پوشه ی جدید" id="newfolder">
         <button onclick="newFolder()">ثبت</button>
+        <p style="display: inline;">راه اندازی سرور:</p>
+        <input id="CBFO" type="checkbox">
         <button onclick="paste('pasteButton')" id="pasteButton">جایگذاری</button>
         <button onclick="deselectAll(); document.getElementById('control').innerHTML = ''">در آوردن از انتخاب</button>
         <button onclick="CRWTP()">انتخاب رندوم</button>
@@ -98,7 +100,7 @@ Made by Kourosh Fathabadi-->
                 <button onclick="deleteSLD()">حذف</button>
                 <input dir="auto" placeholder="ویرایش" id="editWord">
                 <button onclick="let word = document.getElementById('editWord').value; if (checkWord(word, 'editWord')) {folderWords[${counter}] = word; saveWords()}">ثبت</button>
-                <button onclick="localStorage.setItem('cache-g', '${thisWord}'); window.location.href = 'game.html'">باز کردن</button>
+                <button onclick="PGTP('${thisWord}')">باز کردن</button>
                 `;
                 wordDiv.onclick = function () {
                     deselectAll();
@@ -106,18 +108,16 @@ Made by Kourosh Fathabadi-->
                     if (locationFolder == "/کلمات پیش فرض/") {
                         onclickEditControl = `
                         <button onclick="copy()">کپی</button>
-                        <button onclick="localStorage.setItem('cache-g', '${thisWord}'); window.location.href = 'game.html'">باز کردن</button>
+                        <button onclick="PGTP('${thisWord}')">باز کردن</button>
                         `;
                     }
                     control.innerHTML = onclickEditControl;
                 };
                 wordDiv.ondblclick = function () {
-                    localStorage.setItem("cache-g", thisWord);
-                    window.location.href = "game.html";
+                    PGTP(thisWord);
                 };
                 hold(wordDiv, function () {
-                    localStorage.setItem("cache-g", thisWord);
-                    window.location.href = "game.html";
+                    PGTP(thisWord);
                 });
                 contents.appendChild(wordDiv);
                 wordDiv.appendChild(Object.assign(document.createElement("img"), { src: "word mgr/word.png" }));
@@ -223,7 +223,7 @@ Made by Kourosh Fathabadi-->
             }
         }
         function checkFolderName(folder, SID) {
-            if (folder.includes("/") == false && folders.includes(folder + "/") == false && folder.includes('"') == false && folder.length != 0 && localStorages.filter(folderName => folderName.startsWith("Word location:" + locationFolder)).join("/").replaceAll("Word location:", "").replaceAll(" -g", "").includes(folder) == false && locationFolder != "/کلمات پیش فرض/") {
+            if (folder.includes("/") == false && folders.includes(folder + "/") == false && folder.includes('"') == false && folder.includes("'") == false && folder.length != 0 && localStorages.filter(folderName => folderName.startsWith("Word location:" + locationFolder)).join("/").replaceAll("Word location:", "").replaceAll(" -g", "").includes(folder) == false && locationFolder != "/کلمات پیش فرض/") {
                 return true;
             } else {
                 CWT(SID, "shake");
@@ -233,6 +233,8 @@ Made by Kourosh Fathabadi-->
                     message("پوشه اینجا با این نام هست.");
                 } else if (folder.includes('"')) {
                     message('پوشه " دارد.');
+                } else if (folder.includes("'")) {
+                    message("پوشه ' دارد.");
                 } else if (folder.length == 0) {
                     message("نام خالی است!");
                 } else if (localStorages.filter(folderName => folderName.startsWith("Word location:" + locationFolder)).join("/").replaceAll("Word location:", "").replaceAll(" -g", "").includes(folder)) {
@@ -273,8 +275,7 @@ Made by Kourosh Fathabadi-->
         function CRWTP() {
             const wordsNumber = folderWords.length;
             if (wordsNumber >= 2) {
-                localStorage.setItem('cache-g', folderWords[random(wordsNumber - 1)]);
-                window.location.href = "game.html";
+                PGTP(folderWords[random(wordsNumber - 1)]);
             } else {
                 message("در بازی باید بیشتر از 2 کلمه باشد تا شما بازی با انتخاب رندوم کنید.");
             }

@@ -24,6 +24,10 @@ Made by Kourosh Fathabadi-->
             right: 20px;
         }
 
+        .line {
+            margin-top: 50px;
+        }
+
         @media (hover: none) and (pointer: coarse) {
             .BG {
                 width: 100px;
@@ -65,12 +69,15 @@ Made by Kourosh Fathabadi-->
     <br>
     <button onclick="window.location.href = 'main.html'" style="position: relative; top: 30px;">برگشت</button>
     <button class="BG" id="help" onclick="help()"
-        style="position: fixed; bottom: 20px; right: 50%; transform: translateX(50%); margin: 0px; width: max-content;">💡 x3💵</button>
+        style="position: fixed; bottom: 20px; right: 50%; transform: translateX(50%); margin: 0px; width: max-content;">💡
+        x3💵</button>
     <script src="kernel.js"></script>
     <script>
         moneyG();
         music();
         const wordLenght = word.length;
+        let OPOS;
+        let YOS;
         let moneyWin = 0;
         let jone = 15;
         let engLetter = "A";
@@ -83,6 +90,30 @@ Made by Kourosh Fathabadi-->
         let number = 0;
         let thinkWord = "";
         let counter = 0;
+        window.onload = function () {
+            if (localStorages.includes("server-g")) {
+                document.body.appendChild(Object.assign(document.createElement("div"), { className: "line" }));
+                document.body.appendChild(Object.assign(document.createElement("p"), { id: "otherPlayer" }));
+                OPOS = localStorage.getItem("server-g");
+                if (OPOS == "1") {
+                    YOS = "2";
+                } else if (OPOS == "2") {
+                    YOS = "1";
+                }
+                setInterval(async function () {
+                    document.getElementById("otherPlayer").innerText = `جان ها: ${await serverGet("player" + OPOS)}/15`;
+                    await serverSend(jone, "player" + YOS);
+                    const winner = await serverGet("winner");
+                    if (winner == OPOS) {
+                        await lose();
+                    } else if (winner == YOS) {
+                        win();
+                    }
+                }, 250);
+                server = true;
+                localStorage.removeItem("server-g");
+            }
+        };
         while (counter < wordLenght) {
             if (word[counter] != " ") {
                 thinkWord += "-";
@@ -101,38 +132,54 @@ Made by Kourosh Fathabadi-->
             if (CFL(letter, true) || CEL(letter, true) || CM(letter, true) || CN(letter, true)) {
                 joneCam();
             }
+            WALShow();
         });
-        function WALShow() {
+        async function WALShow() {
             document.getElementById("word").innerText = thinkWord;
             document.getElementById("engLetter").innerText = engLetter;
             document.getElementById("faLetter").innerText = faLetter;
             document.getElementById("markLetter").innerText = markLetter;
             document.getElementById("number").innerText = number;
             document.getElementById("jone").innerText = `جان ها: ${jone}/15`;
-            if (thinkWord == word) {
-                moneyWin = Math.round(((jone / 5) + moneyWin) * 2) / 2;
-                if (moneyWin == 0) {
-                    moneyWin = 0.5;
-                }
-                money = money + moneyWin;
-                moneyG();
-                localStorage.setItem("cache-g", word);
-                window.location.href = 'win.html';
+            if (thinkWord == word && moneyWin == 0) {
+                win();
             } else if (jone == 0) {
-                if (money > 0) {
-                    money--;
-                    if (money == -0.5) {
-                        money = 0;
-                    }
-                    moneyG();
+                if (OPOS != undefined) {
+                    await serverSend(OPOS, "winner");
                 }
-                document.body.innerHTML = `<h1 style="color: red;" class="SBE"> شما باختید. کلمه: ${word}</h1>`;
-                setTimeout(function () {
-                    window.location.href = 'main.html';
-                }, 1000);
+                lose();
             }
         }
         WALShow();
+        function lose() {
+            if (money > 0) {
+                money--;
+                if (money == -0.5) {
+                    money = 0;
+                }
+                moneyG();
+            }
+            document.body.innerHTML = `<h1 style="color: red;" class="SBE"> شما باختید. کلمه: ${word}</h1>`;
+            new Promise(function (end) {
+                setTimeout(function () {
+                    end();
+                    window.location.href = 'main.html';
+                }, 1000);
+            });
+        }
+        async function win() {
+            moneyWin = Math.round(((jone / 5) + moneyWin) * 2) / 2;
+            if (moneyWin == 0) {
+                moneyWin = 0.5;
+            }
+            money = money + moneyWin;
+            moneyG();
+            if (YOS != undefined) {
+                await serverSend(YOS, "winner");
+            }
+            localStorage.setItem("cache-g", word);
+            window.location.href = 'win.html';
+        }
         function NLE() {
             engLetter = String.fromCharCode(engLetter.charCodeAt() + 1);
             if (engLetter == "[") {

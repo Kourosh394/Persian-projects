@@ -41,17 +41,22 @@ Made by Kourosh Fathabadi-->
     <img src="icon.png">
     <div class="line"></div>
     <h1>کلمه حدس زن</h1>
-    <button onclick="localStorage.setItem('cache-g', 'WordMGR'); window.location.href = 'word mgr.html'" class="BM">مدیر کلمات داخلی</button>
+    <button onclick="localStorage.setItem('cache-g', 'WordMGR'); window.location.href = 'word mgr.html'" class="BM">مدیر
+        کلمات داخلی</button>
     <button onclick="giveMoneyDay()" id="BMD" class="BM">پول روزانه</button>
-    <button onclick="controlPanel()" class="BM">پنل کنترل</button>
+    <button onclick="localStorage.setItem('cache-g', 'controlPanel'); window.location.href = 'control.html'" class="BM">پنل کنترل</button>
+    <button onclick="GTGIS()" class="BM">ورود به بازی سرور</button>
+    <p style="display: inline;">راه اندازی سرور:</p>
+    <input id="CBFO" type="checkbox">
     <h1>دسترسی سریع انتخاب رندوم:</h1>
-    <div class="folder" onclick="localStorage.setItem('cache-g', KPF[random(KPF.length - 1)]); window.location.href = 'game.html'">
+    <div class="folder"
+        onclick="PGTP(KPF[random(KPF.length - 1)])">
         <img src="word mgr/lock folder.png">
         <p>/کلمات پیش فرض/</p>
     </div>
     <script src="https://kourosh394.github.io/HTML-change-fast-files/کلمه%20حدس%20زن/versionDay.js"></script>
     <script>
-        /*version:*/ const version = 3.8;
+        /*version:*/ const version = 3.9;
         let counter = 0;
         const folders = localStorages.filter(LSF => LSF.startsWith("Word location:"));
         while (counter < folders.length) {
@@ -68,8 +73,7 @@ Made by Kourosh Fathabadi-->
             folderDiv.onclick = function () {
                 const words = localStorage.getItem(folder).split("\n");
                 if (words.length >= 2) {
-                    localStorage.setItem("cache-g", words[random(words.length - 1)]);
-                    window.location.href = "game.html";
+                    PGTP(words[random(words.length - 1)]);
                 } else {
                     message("در بازی باید بیشتر از 2 کلمه باشد تا شما بازی با انتخاب رندوم کنید.");
                 }
@@ -109,9 +113,15 @@ Made by Kourosh Fathabadi-->
                 message("شما نمیتوانید پول روزانه  بگیرید.");
             }
         }
-        function controlPanel() {
-            localStorage.setItem("cache-g", "controlPanel");
-            window.location.href = 'control.html';
+        async function GTGIS() {
+            if (await serverGet("player1") == "15") {
+                localStorage.setItem("server-g", "2");
+                localStorage.setItem("cache-g", await serverGet("word"));
+                await serverSend("15", "player2");
+                window.location.href = "game.html";
+            } else {
+                message("کسی منتظر بازی نیست.");
+            }
         }
     </script>
 </body>

@@ -38,7 +38,7 @@ Made by Kourosh Fathabadi-->
         }
         function loadRestorePoint() {
             let addOn = "";
-            if (document.getElementById("deleteAllData").checked == true) {
+            if (document.getElementById("deleteAllData").checked) {
                 addOn = "deleteAllData();\n";
             }
             if (document.body.querySelector(".restorePoint") != null) {
