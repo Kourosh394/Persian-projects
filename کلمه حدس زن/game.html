@@ -90,30 +90,6 @@ Made by Kourosh Fathabadi-->
         let number = 0;
         let thinkWord = "";
         let counter = 0;
-        window.onload = function () {
-            if (localStorages.includes("server-g")) {
-                document.body.appendChild(Object.assign(document.createElement("div"), { className: "line" }));
-                document.body.appendChild(Object.assign(document.createElement("p"), { id: "otherPlayer" }));
-                OPOS = localStorage.getItem("server-g");
-                if (OPOS == "1") {
-                    YOS = "2";
-                } else if (OPOS == "2") {
-                    YOS = "1";
-                }
-                setInterval(async function () {
-                    document.getElementById("otherPlayer").innerText = `جان ها: ${await serverGet("player" + OPOS)}/15`;
-                    await serverSend(jone, "player" + YOS);
-                    const winner = await serverGet("winner");
-                    if (winner == OPOS) {
-                        await lose();
-                    } else if (winner == YOS) {
-                        win();
-                    }
-                }, 250);
-                server = true;
-                localStorage.removeItem("server-g");
-            }
-        };
         while (counter < wordLenght) {
             if (word[counter] != " ") {
                 thinkWord += "-";
@@ -144,9 +120,6 @@ Made by Kourosh Fathabadi-->
             if (thinkWord == word && moneyWin == 0) {
                 win();
             } else if (jone == 0) {
-                if (OPOS != undefined) {
-                    await serverSend(OPOS, "winner");
-                }
                 lose();
             }
         }
@@ -174,9 +147,6 @@ Made by Kourosh Fathabadi-->
             }
             money = money + moneyWin;
             moneyG();
-            if (YOS != undefined) {
-                await serverSend(YOS, "winner");
-            }
             localStorage.setItem("cache-g", word);
             window.location.href = 'win.html';
         }

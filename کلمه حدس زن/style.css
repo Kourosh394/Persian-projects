@@ -31,6 +31,24 @@ img {
   width: auto;
 }
 
+input {
+  font-family: "B Homa", Arial;
+  text-align: center;
+  width: 100px;
+  font-size: 20px;
+}
+
+input[type="checkbox"] {
+  cursor: pointer;
+  height: 20px;
+  margin: -30px;
+  transform: translateY(25%);
+}
+
+input[type="file"] {
+  display: none;
+}
+
 #message {
   border-radius: 0px;
   background-color: white;
@@ -73,24 +91,6 @@ img {
 
 #message button {
   margin: 10px;
-}
-
-input {
-  font-family: "B Homa", Arial;
-  text-align: center;
-  width: 100px;
-  font-size: 20px;
-}
-
-input[type="checkbox"] {
-  cursor: pointer;
-  height: 20px;
-  margin: -30px;
-  transform: translateY(25%);
-}
-
-input[type="file"] {
-  display: none;
 }
 
 textarea {

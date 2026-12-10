@@ -4,7 +4,7 @@ let money = Number(localStorage.getItem("money-g"));
 let fileVersion = false;
 let localStorages = Object.keys(localStorage).filter(LSFG => LSFG.endsWith("-g")).sort();
 const downloadLink = "https://kourosh394.github.io/Persian-projects/کلمه%20حدس%20زن/کلمه%20حدس%20زن.zip";
-const KPF = ["آموزگار", "ادب", "بهترین", "خوشحال", "دیروز", "فردا", "معلم", "نابود", "ناراحت", "پول", "پیدا", "کردگار", "گردش"];
+const KPF = ["آمریکا", "آموزگار", "ادب", "افغانستان", "ایران", "بهترین", "ترکمنستان", "ترکیه", "خوشحال", "دیروز", "روسیه", "ساندویج", "سیب زمینی", "فردا", "معلم", "نابود", "ناراحت", "هند", "هوشمند", "پاکستان", "پول", "پیتزا", "پیدا", "کردگار", "گردش"];
 if (localStorage.getItem("words-g") != null) {
     localStorage.removeItem("words-g");
     localStorage.setItem("Word location:/ -g", localStorages.filter(wordLSN => wordLSN.startsWith("W")).map(wordLSN => localStorage.getItem(wordLSN)).join("\n"));
@@ -156,50 +156,10 @@ function hold(element, functionHold, repeat) {
         }
     });
 }
-function serverbug() {
-    message("ارتباط با سرور برقرار نشد.\nآیا می خواهید به صفحه ی بروید؟", function () { window.location.href = "main.html" });
-}
-function cursor(cursorMode) {
-    if (cursorMode != false) {
-        document.body.style.cursor = cursorMode;
-    } else {
-        document.body.style.cursor = "";
-    }
-}
-async function serverSend(text, to) {
-    cursor("progress");
-    try {
-        await fetch("https://khzgameserver.kouroshfathabadi94.workers.dev/" + to, { method: "POST", body: text });
-    } catch {
-        serverbug();
-    }
-    cursor(false);
-}
-async function serverGet(to) {
-    try {
-        const data = await fetch("https://khzgameserver.kouroshfathabadi94.workers.dev/" + to);
-        return await data.text();
-    } catch {
-        serverbug();
-    }
-}
 async function PGTP(word) {
-    if (word !== undefined && word != "") {
-        if (document.getElementById("CBFO") == null || document.getElementById("CBFO").checked == false) {
+    if (word != undefined && word != "") {
             localStorage.setItem("cache-g", word);
             window.location.href = "game.html";
-        } else {
-            await serverSend("15", "player1");
-            await serverSend(word, "word");
-            document.body.innerHTML = "<h1 style=\"color: red;\">صبر کنید تا نفر دوم وصل شود...<h1>";
-            setInterval(async function () {
-                if (await serverGet("player2") == "15") {
-                    localStorage.setItem("cache-g", word);
-                    localStorage.setItem("server-g", "1");
-                    window.location.href = "game.html";
-                }
-            }, 250);
-        }
     }
 }
 function giveTextFile(element = document.body.appendChild(Object.assign(document.createElement("input"), { type: "file", accept: ".KHZrp" }))) {
