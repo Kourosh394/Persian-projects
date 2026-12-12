@@ -47,12 +47,12 @@ Made by Kourosh Fathabadi-->
     <button onclick="localStorage.setItem('cache-g', 'controlPanel'); window.location.href = 'control.html'" class="BM">پنل کنترل</button>
     <h1>دسترسی سریع انتخاب رندوم:</h1>
     <div class="folder" onclick="PGTP(KPF[random(KPF.length - 1)])">
-        <img src="word mgr/lock folder.png">
+        <img src="word mgr/lock folder.gif">
         <p>/کلمات پیش فرض/</p>
     </div>
     <script src="https://kourosh394.github.io/HTML-change-fast-files/کلمه%20حدس%20زن/versionDay.js"></script>
     <script>
-        /*version:*/ const version = 4.0;
+        /*version:*/ const version = 4.1;
         let counter = 0;
         const folders = localStorages.filter(LSF => LSF.startsWith("Word location:"));
         while (counter < folders.length) {
@@ -60,7 +60,7 @@ Made by Kourosh Fathabadi-->
             const folderLabel = folder.slice(14, -3);
             const folderDiv = document.createElement("div");
             folderDiv.className = "folder";
-            let imgSrc = "word mgr/full folder.png";
+            let imgSrc = "word mgr/full folder.gif";
             if (localStorage.getItem(folder) == "" && localStorages.filter(LSF => LSF.startsWith("Word location:" + folderLabel)).length == 1) {
                 imgSrc = "word mgr/empty folder.png";
             }
